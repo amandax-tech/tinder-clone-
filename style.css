@@ -1,0 +1,110 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(to bottom, #fd297b, #ff5864, #ff655b);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app {
+  width: 350px;
+  height: 600px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+.top-bar {
+  text-align: center;
+  padding: 15px;
+  font-weight: bold;
+  font-size: 20px;
+  color: #fd297b;
+  border-bottom: 1px solid #eee;
+}
+
+.cards {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 60px);
+}
+
+
+input[type="radio"] {
+  display: none;
+}
+
+.card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 15px;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.card img {
+  width: 100%;
+  height: 75%;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.info {
+  padding: 10px 5px;
+}
+
+.info h2 {
+  margin-bottom: 5px;
+}
+
+.actions {
+  position: absolute;
+  bottom: 20px;
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.actions label {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.actions label:hover {
+  transform: scale(1.1);
+}
+.like {
+  color: #4ccc93;
+}
+.dislike {
+  color: #fd5068;
+}
+#card1:checked ~ .card:nth-of-type(1),
+#card2:checked ~ .card:nth-of-type(2),
+#card3:checked ~ .card:nth-of-type(3) {
+  transform: scale(1);
+  opacity: 1;
+  z-index: 2;
+}
+.card {
+  transform: scale(0.9);
+  opacity: 0;
+  z-index: 1;
+}
